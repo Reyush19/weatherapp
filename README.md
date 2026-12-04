@@ -98,14 +98,39 @@ name and API key are valid.
 
 | Route | Description |
 | --- | --- |
-| `/` | Weather dashboard with city selection, conditions, units, and theme controls. |
-| `/about` | Overview of Atmos and its weather features. |
-| `/contact` | Contact form that prepares an email in your default email app. |
+| `/#/` | Weather dashboard with city selection, conditions, units, and theme controls. |
+| `/#/about` | Overview of Atmos and its weather features. |
+| `/#/contact` | Contact form that prepares an email in your default email app. |
 
 The Contact page currently uses `contact@example.com` as a placeholder
 recipient. Replace it with a real address in `src/contact.jsx` before
 publishing. The form opens an email app; it does not send messages to a server.
 Unknown routes redirect to the Home page.
+
+## Deploy to GitHub Pages
+
+This repository is configured to deploy from the `main` branch using GitHub
+Actions.
+
+1. In the GitHub repository, open **Settings → Pages** and set the build and
+   deployment source to **GitHub Actions**.
+2. Open **Settings → Secrets and variables → Actions** and add a repository
+   secret named `VITE_OPENWEATHER_API_KEY`, with your OpenWeatherMap key as its
+   value.
+3. Push a change to `main`, or run the **Deploy to GitHub Pages** workflow from
+   the **Actions** tab. The workflow checks that the repository secret exists
+   before building.
+4. When the workflow succeeds, visit
+   `https://reyush19.github.io/weatherapp/`.
+
+The workflow builds the app and publishes the contents of `dist/`. If you add
+or change the secret after a deployment, run the workflow again to rebuild the
+site.
+
+**Important:** GitHub Actions stores the key as a secret, but Vite embeds
+`VITE_` variables in the browser app during the build. Visitors can inspect the
+deployed key. Use an API key with suitable usage restrictions, or use a
+server-side proxy if the key must remain private.
 
 ## Weather data and display
 
